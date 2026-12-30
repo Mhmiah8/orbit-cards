@@ -36,7 +36,7 @@ import orbitcards.Scheduler
 
 private const val STATUS = "status"
 private const val CARD_HEIGHT = 1.3
-private val STATUS_PLACE = Position(x = 0.0, y = 0.85, z = -0.8, yaw = 0.0)
+private val STATUS_PLACE = Position(x = 0.0, y = 0.65, z = -0.8, yaw = 0.0)
 
 /** The cards around the learner, and a panel that counts what is left today. */
 @Composable

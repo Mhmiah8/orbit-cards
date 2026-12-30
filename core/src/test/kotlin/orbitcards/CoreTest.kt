@@ -78,4 +78,18 @@ class CoreTest {
         assertEquals(card, Progress.restore(card, "2.5,x,1,4"))
         assertEquals(card, Progress.restore(card, null))
     }
+
+    @Test fun `a full deck stacks in rows so cards don't overlap`() {
+        val p = Orbit.layout(List(12) { card }, 0, 1.3)
+        assertEquals(3, p.map { it.y }.distinct().size)
+        assertEquals(1.3, p.map { it.y }.average(), 1e-9)
+        for (i in p.indices) for (j in i + 1 until p.size) {
+            val gap = kotlin.math.sqrt(
+                (p[i].x - p[j].x).let { it * it } +
+                    (p[i].y - p[j].y).let { it * it } +
+                    (p[i].z - p[j].z).let { it * it }
+            )
+            assertTrue(gap >= Orbit.ROW_GAP - 1e-9)
+        }
+    }
 }

@@ -21,6 +21,8 @@ object Orbit {
     const val FAR = 3.0
     private const val FULL_ARC = 2 * PI / 3
     private const val HORIZON_DAYS = 60.0
+    private const val PER_ROW = 4
+    const val ROW_GAP = 0.3
 
     fun radius(card: Card, today: Long): Double {
         val wait = (card.dueDay - today).coerceAtLeast(0).toDouble()
@@ -28,11 +30,19 @@ object Orbit {
         return NEAR + (FAR - NEAR) * fraction
     }
 
-    /** Spreads cards evenly over a 120 degree arc, centred straight ahead. */
-    fun layout(cards: List<Card>, today: Long, height: Double = 0.0): List<Position> =
-        cards.mapIndexed { i, card ->
-            val angle = if (cards.size == 1) 0.0 else (i.toDouble() / (cards.size - 1) - 0.5) * FULL_ARC
-            val r = radius(card, today)
-            Position(r * sin(angle), height, -r * cos(angle), -Math.toDegrees(angle))
+    /**
+     * Spreads cards over a 120 degree arc, centred straight ahead. Cards are wider than the gap a
+     * single row would leave them, so they stack in rows of [PER_ROW] around [height].
+     */
+    fun layout(cards: List<Card>, today: Long, height: Double = 0.0): List<Position> {
+        val rows = cards.chunked(PER_ROW)
+        return rows.flatMapIndexed { row, inRow ->
+            val y = height + ((rows.size - 1) / 2.0 - row) * ROW_GAP
+            inRow.mapIndexed { i, card ->
+                val angle = if (inRow.size == 1) 0.0 else (i.toDouble() / (inRow.size - 1) - 0.5) * FULL_ARC
+                val r = radius(card, today)
+                Position(r * sin(angle), y, -r * cos(angle), -Math.toDegrees(angle))
+            }
         }
+    }
 }
