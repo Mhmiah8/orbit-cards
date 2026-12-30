@@ -58,4 +58,24 @@ class CoreTest {
         val e = assertFailsWith<IllegalArgumentException> { Deck.parse("a\tb\nbroken") }
         assertContains(e.message!!, "Line 2")
     }
+
+    @Test fun `every card faces the learner`() {
+        // A card's front points along +z, so turning it by yaw should aim it at the origin.
+        Orbit.layout(List(5) { card }, 0).forEach {
+            val yaw = Math.toRadians(it.yaw)
+            assertEquals(-it.x / Orbit.NEAR, kotlin.math.sin(yaw), 1e-9)
+            assertEquals(-it.z / Orbit.NEAR, kotlin.math.cos(yaw), 1e-9)
+        }
+    }
+
+    @Test fun `progress survives saving and loading`() {
+        val reviewed = Scheduler.review(card, Grade.HARD, 100)
+        assertEquals(reviewed, Progress.restore(card, Progress.save(reviewed)))
+    }
+
+    @Test fun `unreadable progress starts the card again`() {
+        assertEquals(card, Progress.restore(card, "nonsense"))
+        assertEquals(card, Progress.restore(card, "2.5,x,1,4"))
+        assertEquals(card, Progress.restore(card, null))
+    }
 }

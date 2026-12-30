@@ -1,0 +1,13 @@
+#separator:tab
+What does a hash table trade for fast lookups?	Memory, plus O(n) lookups in the worst case
+TCP or UDP: which guarantees order?	TCP. UDP can lose or reorder packets
+What does ACID stand for?	Atomicity, consistency, isolation, durability
+Big O of binary search?	O(log n), and the data must be sorted
+What is a race condition?	A result that depends on the timing of threads
+Process or thread: which shares memory by default?	Threads in the same process share memory
+What does an index cost a database?	Slower writes and extra storage
+What makes an HTTP method idempotent?	Repeating the request has the same effect as sending it once
+What four conditions allow a deadlock?	Mutual exclusion, hold and wait, no preemption, circular wait
+Stack or heap: where do local variables usually live?	The stack
+What does git rebase do?	Replays your commits on top of another base
+What does a foreign key enforce?	That the row it points to exists

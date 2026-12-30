@@ -6,8 +6,11 @@ import kotlin.math.ln
 import kotlin.math.min
 import kotlin.math.sin
 
-/** Metres from the learner. x is right, y is up, and -z is straight ahead. */
-data class Position(val x: Double, val y: Double, val z: Double)
+/**
+ * Metres from the learner. x is right, y is up, and -z is straight ahead.
+ * [yaw] is the turn in degrees that makes the card face the learner.
+ */
+data class Position(val x: Double, val y: Double, val z: Double, val yaw: Double)
 
 /**
  * Places cards around the learner. Due cards sit within reach, and the longer
@@ -30,6 +33,6 @@ object Orbit {
         cards.mapIndexed { i, card ->
             val angle = if (cards.size == 1) 0.0 else (i.toDouble() / (cards.size - 1) - 0.5) * FULL_ARC
             val r = radius(card, today)
-            Position(r * sin(angle), height, -r * cos(angle))
+            Position(r * sin(angle), height, -r * cos(angle), -Math.toDegrees(angle))
         }
 }

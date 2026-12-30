@@ -1,3 +1,10 @@
-plugins { kotlin("jvm") version "2.0.21" }
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
+plugins { kotlin("jvm") }
 dependencies { testImplementation(kotlin("test")) }
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+kotlin { compilerOptions { jvmTarget = JvmTarget.JVM_17 } }
 tasks.test { useJUnitPlatform() }
